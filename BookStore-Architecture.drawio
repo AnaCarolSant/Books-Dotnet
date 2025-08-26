@@ -1,0 +1,252 @@
+<mxfile host="app.diagrams.net" modified="2025-08-25T10:00:00.000Z" agent="5.0" etag="system-design-bookstore" version="24.7.17">
+  <diagram name="BookStore System Architecture" id="architecture-diagram">
+    <mxGraphModel dx="2074" dy="1196" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="BookStore System - Clean Architecture + Resilience Patterns" style="text;fontSize=24;fontStyle=1;fontColor=#2E86C1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="527" y="20" width="600" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- External Users/Systems -->
+        <mxCell id="user-group" value="👤 Users" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8F8F5;strokeColor=#1ABC9C;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="80" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="google-books" value="📚 Google Books API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCF3CF;strokeColor=#F4D03F;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="320" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Web Layer -->
+        <mxCell id="web-layer" value="🌐 WEB LAYER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=16;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="200" y="120" width="800" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mvc-app" value="🖥️ Web.BookStore.Mvc&#xa;Frontend MVC&#xa;- Views & Controllers&#xa;- Client-side validation&#xa;- Consume APIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#0277BD;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="150" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="catalog-api" value="📚 Web.BookStore.Api.Catalog&#xa;Catalog API&#xa;- CRUD Operations&#xa;- Oracle Database&#xa;- Swagger/OpenAPI&#xa;- Resilience Patterns" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="150" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="isbn-api" value="🔍 Web.BookStore.Api.Isbn&#xa;ISBN Lookup API&#xa;- Google Books Integration&#xa;- External API calls&#xa;- Circuit Breaker&#xa;- Retry Policies" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="150" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Application Layer -->
+        <mxCell id="app-layer" value="🏗️ APPLICATION LAYER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#9C27B0;fontSize=16;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="200" y="340" width="800" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="book-service" value="📖 BookService&#xa;- Business Logic&#xa;- Validation Rules&#xa;- DTO Mapping&#xa;- Transaction Coordination" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8BBD9;strokeColor=#E91E63;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="370" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="contracts" value="📄 Shared.BookStore.Contracts&#xa;- DTOs (Data Transfer Objects)&#xa;- Request/Response Models&#xa;- API Contracts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#0277BD;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="370" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="integration-service" value="🔗 Integration Services&#xa;- Google Books Client&#xa;- HTTP Resilience&#xa;- External API Management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#FFC107;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="370" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Layer -->
+        <mxCell id="domain-layer" value="🎯 DOMAIN LAYER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#F44336;fontSize=16;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="200" y="500" width="800" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="book-entity" value="📚 Book Entity&#xa;- Domain Model&#xa;- Business Rules&#xa;- Value Objects&#xa;- Domain Events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#F44336;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="530" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="interfaces" value="🔌 IBookRepository&#xa;- Repository Interfaces&#xa;- Domain Contracts&#xa;- Dependency Inversion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="530" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Infrastructure Layer -->
+        <mxCell id="infra-layer" value="🔧 INFRASTRUCTURE LAYER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#2196F3;fontSize=16;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="200" y="660" width="800" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="persistence" value="💾 BookStore.Persistence&#xa;- Entity Framework Core&#xa;- Oracle Provider&#xa;- Migrations&#xa;- DbContext Configuration&#xa;- Query Filters (Soft Delete)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BBDEFB;strokeColor=#2196F3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="690" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="resilience" value="🛡️ ResilienceHandler&#xa;- Retry Policies&#xa;- Circuit Breaker&#xa;- Timeout Handling&#xa;- Polly Integration&#xa;- Failure Recovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#4CAF50;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="690" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="http-clients" value="🌐 HTTP Clients&#xa;- Google Books Client&#xa;- Resilient HTTP calls&#xa;- Configuration Management&#xa;- Request/Response Logging" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#CDDC39;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="690" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- External Systems -->
+        <mxCell id="oracle-db" value="🗄️ Oracle Database (FIAP)&#xa;oracle.fiap.com.br:1521/ORCL&#xa;- Books Table&#xa;- Indexes&#xa;- Soft Delete Support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCCBC;strokeColor=#FF5722;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="690" width="120" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Resilience Patterns Box -->
+        <mxCell id="resilience-patterns" value="🛡️ RESILIENCE PATTERNS" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="120" width="280" height="380" as="geometry" />
+        </mxCell>
+
+        <mxCell id="retry-pattern" value="🔄 Retry Pattern&#xa;- Exponential Backoff&#xa;- Max 3 attempts&#xa;- Jitter enabled" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="150" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="circuit-breaker" value="⚡ Circuit Breaker&#xa;- Failure threshold: 5&#xa;- Break duration: 30s&#xa;- Half-open testing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEB3B;strokeColor=#FFC107;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="150" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="timeout-pattern" value="⏱️ Timeout Pattern&#xa;- HTTP: 30s&#xa;- Database: 60s&#xa;- Critical ops: 120s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCDD2;strokeColor=#F44336;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="230" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bulkhead" value="🚧 Bulkhead Pattern&#xa;- Separate pipelines&#xa;- Resource isolation&#xa;- Failure containment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#03A9F4;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="230" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="logging-monitoring" value="📊 Logging & Monitoring&#xa;- Structured logging&#xa;- Request tracking&#xa;- Performance metrics&#xa;- Error correlation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#9C27B0;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="310" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="health-checks" value="🏥 Health Checks&#xa;- Database connectivity&#xa;- External API status&#xa;- System resources&#xa;- Readiness probes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="390" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Clean Architecture Layers Legend -->
+        <mxCell id="clean-arch-legend" value="🎯 CLEAN ARCHITECTURE PRINCIPLES" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#757575;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="540" width="280" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dependency-rule" value="📐 Dependency Rule&#xa;Dependencies point INWARD&#xa;Core → App → Infra → Web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#2196F3;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="570" width="240" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="solid-principles" value="🔧 SOLID Principles&#xa;✅ Single Responsibility&#xa;✅ Open/Closed&#xa;✅ Dependency Inversion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="620" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ddd-patterns" value="🎯 DDD Patterns&#xa;- Domain Entities&#xa;- Repository Pattern&#xa;- Aggregate Root" style="rounded=1;whiteSpace=wrap;html=1;fillColor="#FFEBEE;strokeColor=#F44336;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="680" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows -->
+        <!-- User to MVC -->
+        <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#1ABC9C;" edge="1" parent="1" source="user-group" target="mvc-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MVC to Catalog API -->
+        <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4CAF50;" edge="1" parent="1" source="mvc-app" target="catalog-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MVC to ISBN API -->
+        <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor="#FF9800;" edge="1" parent="1" source="mvc-app" target="isbn-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Catalog API to Service -->
+        <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4CAF50;" edge="1" parent="1" source="catalog-api" target="book-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ISBN API to Integration -->
+        <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#FF9800;" edge="1" parent="1" source="isbn-api" target="integration-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Service to Entity -->
+        <mxCell id="arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#F44336;" edge="1" parent="1" source="book-service" target="book-entity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Service to Interface -->
+        <mxCell id="arrow7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4CAF50;" edge="1" parent="1" source="book-service" target="interfaces">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Persistence to Oracle -->
+        <mxCell id="arrow8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#FF5722;" edge="1" parent="1" source="persistence" target="oracle-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Integration to Google Books -->
+        <mxCell id="arrow9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#FF9800;" edge="1" parent="1" source="http-clients" target="google-books">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Technology Stack -->
+        <mxCell id="tech-stack" value="⚙️ TECHNOLOGY STACK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#757575;fontSize=14;fontStyle=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="50" y="870" width="1310" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dotnet" value=".NET 8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#512DA8;strokeColor=#311B92;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ef-core" value="EF Core 9.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1976D2;strokeColor=#0D47A1;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="oracle" value="Oracle DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#B71C1C;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="270" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="polly" value="Polly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#388E3C;strokeColor=#1B5E20;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="swagger" value="Swagger" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F57C00;strokeColor=#E65100;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="httpclient" value="HttpClient" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#7B1FA2;strokeColor=#4A148C;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="570" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="di" value="DI Container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5D4037;strokeColor=#3E2723;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="900" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="clean-arch-tech" value="Clean Architecture" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#455A64;strokeColor=#263238;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="950" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="solid-tech" value="SOLID Principles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;strokeColor=#1B5E20;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="210" y="950" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ddd-tech" value="Domain-Driven Design" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C62828;strokeColor="#B71C1C;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="950" width="140" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repository-tech" value="Repository Pattern" style="rounded=1;whiteSpace=wrap;html=1;fillColor="#AD1457;strokeColor=#880E4F;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="950" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cqrs-tech" value="CQRS Ready" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6A1B9A;strokeColor=#4A148C;fontColor=white;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="950" width="100" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flow Labels -->
+        <mxCell id="http-label" value="HTTPS/REST" style="text;fontSize=10;fontColor=#666666;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="150" y="180" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sql-label" value="Oracle SQL" style="text;fontSize=10;fontColor=#666666;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="120" y="750" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api-label" value="Google Books API" style="text;fontSize=10;fontColor=#666666;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="280" width="100" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

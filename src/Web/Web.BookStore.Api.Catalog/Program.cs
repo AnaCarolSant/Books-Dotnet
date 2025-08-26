@@ -4,6 +4,16 @@ using Infrastructure.BookStore.Persistence.Contexts;
 using Infrastructure.BookStore.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 
+// Carregar variáveis do arquivo .env
+try 
+{
+    DotNetEnv.Env.Load("../../../../.env");
+}
+catch 
+{
+    // Arquivo .env não encontrado, usar configurações padrão
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
