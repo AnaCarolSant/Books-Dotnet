@@ -1,0 +1,138 @@
+# BookStore Project - GitIgnore
+
+# ==============================================
+# CONFIGURAÇÕES SENSÍVEIS - NUNCA COMMITAR!
+# ==============================================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+appsettings.*.json
+!appsettings.json
+secrets.json
+
+# ==============================================
+# VISUAL STUDIO / VISUAL STUDIO CODE
+# ==============================================
+.vs/
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+*.user
+*.suo
+*.cache
+*.docstates
+
+# ==============================================
+# .NET BUILD OUTPUT
+# ==============================================
+bin/
+obj/
+out/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# ==============================================
+# NUGET PACKAGES
+# ==============================================
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+.nuget/
+
+# ==============================================
+# ENTITY FRAMEWORK
+# ==============================================
+*.db
+*.db-shm
+*.db-wal
+migrations.log
+
+# ==============================================
+# LOGS E TEMPORÁRIOS
+# ==============================================
+*.log
+*.tmp
+*.temp
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ==============================================
+# NODEJS (se usar npm/yarn)
+# ==============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==============================================
+# ARQUIVOS DE SISTEMA
+# ==============================================
+.DS_Store
+*.swp
+*.swo
+*~
+
+# ==============================================
+# CERTIFICADOS SSL
+# ==============================================
+*.pfx
+*.p12
+*.key
+*.pem
+
+# ==============================================
+# BACKUP & PUBLISH
+# ==============================================
+*.bak
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+*.publishproj
+
+# ==============================================
+# FERRAMENTAS DE DESENVOLVIMENTO
+# ==============================================
+.vscode/
+.idea/
+*.DotSettings.user
+.ionide/
+
+# ==============================================
+# TESTES
+# ==============================================
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# ==============================================
+# DOCKER
+# ==============================================
+Dockerfile.dev
+docker-compose.override.yml
+.dockerignore
+
+# ==============================================
+# ORACLE SPECIFIC
+# ==============================================
+*.ora
+tnsnames.ora
+sqlnet.ora
+
+# ==============================================
+# SCRIPTS TEMPORÁRIOS
+# ==============================================
+temp-*.sql
+backup-*.sql
+*.script.sql

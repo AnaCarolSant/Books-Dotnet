@@ -1,0 +1,6 @@
+@Web.BookStore.Api.Isbn_HostAddress = http://localhost:5192
+
+GET {{Web.BookStore.Api.Isbn_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
